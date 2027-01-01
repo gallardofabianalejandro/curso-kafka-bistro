@@ -35,27 +35,24 @@ se pueden cambiar sin tocar el negocio.
 ### III. Comunicación entre módulos (evolutiva)
 
 - Las consultas entre módulos usan la interfaz pública, en memoria.
-- **Etapa inicial**: los eventos de dominio entre módulos se comunican por Kafka, con
-  fines de aprendizaje.
-- **Etapa posterior**: Kafka se quita de la comunicación interna y queda solo para lo
-  que realmente lo justifique.
-- El código de negocio NO DEBE depender del transporte: cambiar de etapa no puede
-  requerir cambios en la lógica.
-- La publicación NO DEBE perder eventos si Kafka está caído: en la etapa inicial se usa
-  el registro de publicaciones de Spring Modulith como outbox, con externalización a
-  Kafka (`spring-modulith-events-kafka`). El starter `outbox` no se usa porque es
-  incompatible con un schema por módulo.
-- Los consumidores DEBEN ser idempotentes y tener reintentos y dead letter topic.
+- Los efectos secundarios (como notificar) se comunican con eventos de dominio de
+  Spring Modulith, dentro de la aplicación.
+- Por ahora NO DEBE desarrollarse nada de Kafka: ni dependencias, ni configuración, ni
+  código. Incorporarlo requiere enmendar esta constitución.
+- El código de negocio NO DEBE depender del transporte, para que incorporar Kafka más
+  adelante no requiera cambios en la lógica.
+- Los eventos NO DEBEN perderse si un listener falla: se usa el registro de
+  publicaciones de Spring Modulith y los listeners DEBEN ser idempotentes.
 
-**Razón**: permite aprender Kafka ahora y retirarlo después sin reescribir el negocio.
-El paso de etapa requiere enmendar esta constitución.
+**Razón**: primero se aprende a escribir a mano los módulos y sus eventos; Kafka se suma
+cuando esa base esté clara.
 
 ### IV. TDD obligatorio (NO NEGOCIABLE)
 
 - Todo código de producción nace de un test: escribirlo, verlo fallar, implementar lo
   mínimo para que pase y refactorizar.
 - Toda regla de negocio DEBE tener tests unitarios.
-- La integración se prueba con Testcontainers (PostgreSQL y Kafka). NO DEBE usarse
+- La integración se prueba con Testcontainers (PostgreSQL). NO DEBE usarse
   Neon ni H2 en los tests.
 - El primer test de integración con Testcontainers DEBE existir desde el arranque del
   proyecto, antes de la primera funcionalidad.
@@ -86,8 +83,8 @@ tecnología que se usa al desplegar.
 
 ## Stack y entornos
 
-- **Stack**: Java 25, Spring Boot 4.2, Spring Modulith, Maven, PostgreSQL, Apache Kafka.
-- **Local**: PostgreSQL y Kafka en Docker.
+- **Stack**: Java 25, Spring Boot 4.2, Spring Modulith, Maven, PostgreSQL.
+- **Local**: PostgreSQL en Docker.
 - **Deploy**: PostgreSQL en Neon, con SSL; conexión pooled para la aplicación y directa
   para las migraciones. Neon no se usa para desarrollar ni para probar.
 
@@ -96,7 +93,7 @@ tecnología que se usa al desplegar.
 - El proyecto se genera con `microservice-hexagonal-archetype` de
   `spring-boot-ecosystem-4x`; el esqueleto NO se escribe a mano.
 - Lo que un starter de la suite ya resuelve NO DEBE reimplementarse.
-- Capacidades: `core`, `errors`, `observability`, `openapi`, `persistence`, `kafka`,
+- Capacidades: `core`, `errors`, `observability`, `openapi`, `persistence`,
   `modules`, `module-schemas` y `db-neon`. Agregar otra requiere justificarlo en el plan.
 - Las versiones las define el BOM de la suite; no se fijan a mano.
 - `groupId`: `com.fabiangallardo`; paquete base: `com.fabiangallardo.bistro`. Es un
@@ -112,6 +109,8 @@ tecnología que se usa al desplegar.
 
 ## Governance
 
+- **2.0.0**: se quita Kafka de la etapa inicial, para aprender primero a mano.
+
 - Esta constitución prevalece sobre otras prácticas del proyecto.
 - Toda enmienda se hace editando este archivo, con su motivo y nueva versión.
 - Versionado semántico: MAJOR al quitar o redefinir principios, MINOR al agregar o
@@ -119,4 +118,4 @@ tecnología que se usa al desplegar.
 - Cada spec, plan y revisión DEBE verificar que cumple estos principios; cualquier
   excepción se justifica por escrito en el plan.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2026-12-31
+**Version**: 2.0.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2027-01-01
