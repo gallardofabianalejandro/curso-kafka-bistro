@@ -21,10 +21,16 @@
   leído debe ser el pedido.
 
 ## Consulta de mesas
-- **Decision**: puerto propio `TableCatalog` en `reservations`, con un adaptador que por ahora no
-  devuelve mesas. No se crea el módulo `tables`.
-- **Rationale**: la feature es solo de reservas; cuando exista `tables` se reemplaza el adaptador.
+- **Decision**: módulo `tables` sin `api`; `reservations` lo usa desde `TableCatalog` por sus puertos
+  de entrada. Nombres `DiningTable` y `dining_table`; id `Long`, como en el curso.
+- **Rationale**: `table` es palabra reservada y choca con `jakarta.persistence.Table`.
 - **Alternatives**: join entre schemas (prohibido por el principio II).
+
+## Concurrencia
+- **Decision**: bloqueo pesimista de la mesa dentro de la transacción que decide, más un índice único
+  parcial como respaldo.
+- **Rationale**: es el enfoque del curso; el índice garantiza la regla aunque algún código no bloquee.
+- **Alternatives**: bloquear las reservas (no existe fila que bloquear), versión optimista.
 
 ## Precisión y límites
 - **Decision**: minutos; con segundos se rechaza. El código se normaliza a mayúsculas al consultar.

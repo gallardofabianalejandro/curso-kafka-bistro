@@ -32,5 +32,4 @@
 ## Notes
 
 - Las rutas HTTP y el formato de error figuran porque el pedido los define como contrato externo.
-- Pendiente para el plan: justificar la excepción al principio V (concurrencia).
-- Dependencia: la definición de mesas es otra feature.
+- Concurrencia y consulta de mesas incluidas en esta feature; sin alta ni edición de mesas.

@@ -11,14 +11,20 @@
 | reservation_time | timestamp | obligatorio, precisión de minutos, futura y a no más de un año al crear |
 | party_size | integer | obligatorio, >= 1 |
 | status | varchar(10) | obligatorio: `PENDING`, `CONFIRMED` o `REJECTED` (check) |
-| assigned_table_id | uuid | obligatorio si `CONFIRMED`, nulo si `PENDING` o `REJECTED` (check) |
+| assigned_table_id | bigint | obligatorio si `CONFIRMED`, nulo si `PENDING` o `REJECTED` (check) |
 
-Índice de consulta por `(status, assigned_table_id)`. Sin clave foránea a mesas.
+Índice único parcial sobre `assigned_table_id` donde `status = 'CONFIRMED'`. Sin clave foránea
+entre schemas.
 
-## Mesas
+## tables.dining_table
 
-No hay tabla de mesas en esta feature. `TableCatalog` devuelve identificador y capacidad;
-`assigned_table_id` guarda ese identificador.
+| Campo | Tipo | Regla |
+|---|---|---|
+| id | bigint identity | clave primaria |
+| table_number | varchar(10) | obligatorio, único |
+| capacity | integer | obligatorio, >= 1 (check) |
+
+En el dominio es `DiningTable`. La entidad JPA vive en `infrastructure.persistence`.
 
 ## Transiciones
 

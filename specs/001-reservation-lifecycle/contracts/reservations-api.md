@@ -25,6 +25,8 @@
 |---|---|---|
 | Campo faltante o inválido | 422 | `VALIDATION_ERROR` |
 | Fecha y hora no posterior a la actual | 422 | `RESERVATION_TIME_IN_PAST` |
+| Fecha a más de un año | 422 | `RESERVATION_TIME_TOO_FAR` |
+| Fallo al decidir (la reserva queda `PENDING`) | 500, sin código de reserva | `INTERNAL_SERVER_ERROR` |
 | Cuerpo ilegible o fecha mal formada | 400 | `BAD_REQUEST` |
 | Código inexistente | 404 | `RESERVATION_NOT_FOUND` |
 

@@ -39,6 +39,8 @@ estado devueltos.
    **Then** recibe estado `REJECTED`.
 5. **Given** una solicitud con datos inválidos, **When** se envía, **Then** recibe un error de
    validación y no se crea ninguna reserva.
+6. **Given** una sola mesa libre, **When** llegan dos solicitudes al mismo tiempo, **Then** una queda
+   `CONFIRMED` y la otra `REJECTED`.
 
 ---
 
@@ -69,6 +71,7 @@ Como cliente, consulto el estado de mi reserva con el código que recibí.
 - El código se puede consultar en mayúsculas o minúsculas.
 - Grupo más grande que cualquier mesa: `REJECTED`, no error.
 - No hay ninguna mesa definida: toda solicitud válida queda `REJECTED`.
+- Dos solicitudes simultáneas por la última mesa: solo una la obtiene.
 - La decisión falla por un error del sistema: la reserva queda registrada como `PENDING` y no ocupa
   mesa. No hay reintento en esta feature.
 
@@ -87,7 +90,7 @@ Como cliente, consulto el estado de mi reserva con el código que recibí.
   reserva como `CONFIRMED`.
 - **FR-005**: Una reserva MUST NOT quedar `CONFIRMED` sin mesa asignada.
 - **FR-006**: El sistema MUST NOT asignar una mesa que ya tiene una reserva `CONFIRMED`, cualquiera sea su fecha
-  y hora.
+  y hora, incluso ante solicitudes simultáneas.
 - **FR-007**: Si no hay mesa disponible, el sistema MUST registrar la reserva como `REJECTED` y
   responder exitosamente informando el rechazo.
 - **FR-008**: La respuesta de creación MUST incluir el código de reserva y el estado final.
@@ -99,13 +102,14 @@ Como cliente, consulto el estado de mi reserva con el código que recibí.
   textos en español.
 - **FR-012**: Las fechas y horas MUST interpretarse en la hora de Argentina
   (`America/Argentina/Buenos_Aires`).
+- **FR-013**: El sistema MUST conocer las mesas del restaurante, cada una con un número único y una
+  capacidad de al menos 1. Esta feature no permite crearlas ni editarlas.
 
 ### Key Entities *(include if feature involves data)*
 
 - **Reservation**: código de reserva, nombre y email del cliente, fecha y hora, cantidad de
   comensales, estado y mesa asignada (si la hay).
-- **Table** (otra feature): identificador y capacidad. Esta feature solo la consulta; no la crea ni
-  la guarda.
+- **DiningTable** (mesa): identificador, número y capacidad.
 
 ## Success Criteria *(mandatory)*
 
@@ -114,7 +118,7 @@ Como cliente, consulto el estado de mi reserva con el código que recibí.
 - **SC-001**: El 100% de las solicitudes válidas recibe, en la misma respuesta, un código y un
   estado final.
 - **SC-002**: Ninguna reserva `CONFIRMED` queda sin mesa asignada.
-- **SC-003**: Con solicitudes enviadas una tras otra, ninguna mesa queda asignada a dos reservas.
+- **SC-003**: Ninguna mesa queda asignada a dos reservas, tampoco con solicitudes simultáneas.
 - **SC-004**: Toda reserva creada puede consultarse con su código y muestra el mismo estado.
 
 ## Assumptions
@@ -124,8 +128,9 @@ Como cliente, consulto el estado de mi reserva con el código que recibí.
 - No se juntan mesas. La fecha y hora se expresan con precisión de minutos.
 - Evitar reservas duplicadas por reenvío queda para otra feature.
 - No se valida el horario de atención.
-- Las mesas (estructura, carga y gestión) son otra feature. Hasta entonces, las pruebas usan sus
-  propias mesas de prueba y la aplicación en ejecución rechaza toda solicitud.
+- Sin gestión de mesas, en el perfil local se cargan datos de ejemplo: dos de 2, dos de 4 y una de 6.
+  En el deploy no se carga ninguna. Las pruebas crean las suyas.
+- Entre mesas de igual capacidad se asigna la de menor identificador.
 
 ## Fuera de alcance
 
@@ -133,13 +138,6 @@ Como cliente, consulto el estado de mi reserva con el código que recibí.
 - Pagos, menú y pedidos.
 - Cancelación y reprogramación.
 - Lista de espera.
-- Gestión de mesas.
+- Alta, edición y baja de mesas.
 - Notificaciones.
-- Solicitudes simultáneas (concurrencia).
 - Métricas de negocio.
-
-## Excepción a la constitución
-
-El principio V exige garantizar en la base de datos que una mesa no se reserve dos veces. En esta
-feature no se trata la concurrencia: dos solicitudes simultáneas podrían recibir la misma mesa.
-El plan debe justificar esta excepción.

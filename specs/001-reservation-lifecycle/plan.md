@@ -5,7 +5,7 @@
 ## Summary
 
 Dos operaciones HTTP: crear una reserva, que se decide en la misma solicitud, y consultar su estado.
-Solo se implementa el módulo `reservations`. Las mesas se piden a un puerto, sin módulo `tables`.
+`reservations` decide; `tables` aporta las mesas candidatas y las bloquea mientras se decide.
 
 ## Technical Context
 
@@ -34,11 +34,13 @@ release 2.29.0 (`core`, `errors`, `observability`, `openapi`, `persistence`, `mo
 | Principio | Antes del diseño | Después del diseño |
 |---|---|---|
 | I. Hexagonal | Cumple | Cumple |
-| II. Monolito modular | Cumple | Cumple: solo `reservations`; las mesas quedan detrás de un puerto propio |
+| II. Monolito modular | Cumple | Cumple: `reservations` usa `tables` solo por `domain.port.in` |
 | III. Comunicación | Cumple | Cumple: consulta en memoria, sin eventos ni Kafka |
 | IV. TDD | Cumple | Cumple: test en rojo antes de cada pieza |
-| V. Persistencia | **Excepción** | **Excepción** (ver Complexity Tracking) |
+| V. Persistencia | Cumple | Cumple: bloqueo de fila, índice único parcial y test de concurrencia |
 | VI. Convenciones | Cumple | Cumple |
+
+Excepción al principio I: `tables` no tiene capa `api` porque no expone endpoints.
 
 ## Project Structure
 
@@ -53,27 +55,45 @@ src/main/java/com/fabiangallardo/bistro/
 │   ├── application/usecase
 │   ├── infrastructure/{persistence, tables, config}
 │   └── api/{rest, request, response}
+├── tables/
+│   ├── domain/{model, port/in, port/out}
+│   ├── application/usecase
+│   └── infrastructure/persistence
 └── shared/
 
-src/main/resources/db/migration/reservations/
+src/main/resources/db/migration/{reservations, tables}/
+src/main/resources/db/seed/          # solo perfil local
 ```
 
-**Structure Decision**: layout `modules` del archetype. `tables` y `notifications` no se crean en esta
-feature. El módulo se crea con `task new_module`.
+**Structure Decision**: layout `modules` del archetype. `notifications` no se crea en esta feature.
+Los módulos se crean con `task new_module`. `tables` no tiene capa `api`.
 
 ## Diseño
 
 1. `api` valida el formato de la entrada y llama a `CreateReservationUseCase`.
 2. El caso de uso rechaza una fecha no futura o a más de un año según un `Clock` de Argentina.
-3. Pide a su puerto `TableCatalog` las mesas con capacidad suficiente. Por ahora el adaptador
-   (`infrastructure/tables`) no devuelve ninguna; los tests lo reemplazan con mesas de prueba.
-4. Consulta en su propio repositorio qué mesas ya tienen una reserva `CONFIRMED`, sin importar la
-   fecha y hora.
-5. Las candidatas vienen ordenadas por capacidad; el dominio toma la primera libre: confirma con esa mesa o rechaza.
-6. Actualiza la reserva a su estado final y responde.
+3. **Transacción 1**: guarda la reserva como `PENDING` y confirma.
+4. **Transacción 2**:
+   1. Pide a `TableCatalog` las candidatas, ordenadas por capacidad e identificador.
+   2. Por cada una: la bloquea y **después** consulta si ya tiene una reserva `CONFIRMED`.
+   3. Con la primera libre confirma; si no queda ninguna, rechaza.
+5. Responde con el código y el estado.
 
-Antes del paso 3, la reserva se guarda como `PENDING` en una transacción propia. La decisión y la
-actualización van en una segunda transacción.
+### Bloqueo
+
+- `tables` expone `FindCandidateTablesUseCase` y `LockTableUseCase`, sin anotaciones de Spring en el
+  dominio. El repositorio usa `@Lock(PESSIMISTIC_WRITE)`.
+- La implementación del bloqueo exige una transacción abierta (`Propagation.MANDATORY`).
+- El método que orquesta no es transaccional; la transacción 2 se abre con `TransactionTemplate`.
+- Aislamiento `READ COMMITTED`. Todas las solicitudes bloquean en el mismo orden, sin deadlocks.
+- Respaldo: índice único parcial sobre `assigned_table_id` para reservas `CONFIRMED`. Habrá que
+  reemplazarlo cuando existan franjas.
+- La espera del bloqueo vence a los 5 segundos (`lock_timeout`).
+- Si la transacción 2 falla o vence la espera, responde 500 y la reserva queda `PENDING`.
+- `TableCatalog` trabaja con `TableCandidate` (id y capacidad), modelo propio de `reservations`, y
+  ofrece dos operaciones: buscar candidatas y bloquear una.
+- Los datos de ejemplo van en `db/seed/`, en un script repetible e idempotente sobre
+  `tables.dining_table`, que solo se carga con el perfil `local`.
 
 ## Suite: starters y piezas
 
@@ -116,7 +136,8 @@ mvn -B archetype:generate "-DarchetypeGroupId=com.nacionservicios.emv" `
 | `TestcontainersConfig`, `TestApplication` | la misma base en tests y en `task run_tc` |
 | `ArchitectureTest` y tests de módulos | reglas hexagonales y fronteras |
 | `db/migration/<módulo>/` | un schema por módulo |
-| `TableCatalog` | punto de unión con la futura feature de mesas |
+| `TableCatalog` | `reservations` con los puertos de entrada de `tables` |
+| `db/seed/` | mesas de ejemplo en el perfil local |
 | `render.yaml`, `Dockerfile`, `deployment/`, `.github/` | imagen, despliegue y CI |
 
 ### Herramientas
@@ -146,7 +167,10 @@ estados.
 2. Test de integración con Testcontainers en verde, junto con `ArchitectureTest`,
    `ModularityTest`, `ModuleBoundariesTest` y `ModuleSchemasTest`.
 3. `README.md` (obtener los starters, arrancar, testear) y `.env.example`.
-4. Módulo `reservations`: crear y consultar, cada pieza con su test en rojo primero.
+4. Módulo `tables`: modelo, migración, consulta de candidatas y bloqueo, exponiendo `domain.model`
+   y `domain.port.in`.
+5. Módulo `reservations`: crear y consultar, cada pieza con su test en rojo primero.
+6. Test de concurrencia y datos de ejemplo del perfil local.
 
 ## Cuidados a cubrir con tests
 
@@ -158,11 +182,8 @@ estados.
 - `partySize` es `Integer` obligatorio y `4.5` no se trunca.
 - Los mensajes de validación salen en español sin depender del idioma de la máquina.
 - Los logs no incluyen nombre ni email.
-- Las mesas de prueba salen de un `TableCatalog` de test; los tests limpian las reservas entre sí.
+- Los tests de integración crean sus mesas por SQL y limpian las tablas entre sí; los unitarios usan
+  un `TableCatalog` de prueba.
+- Dos solicitudes simultáneas por la última mesa dan una `CONFIRMED` y una `REJECTED`.
+- El bloqueo sin transacción abierta falla en vez de liberarse en silencio.
 - Mapeo dominio ↔ entidad con MapStruct.
-
-## Complexity Tracking
-
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
-| Principio V: la regla de no duplicar mesa no se garantiza en la base | El usuario dejó la concurrencia fuera de esta feature | Garantizarlo en la base implica tratar la concurrencia, que está fuera de alcance |

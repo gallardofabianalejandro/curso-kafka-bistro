@@ -15,11 +15,12 @@ Debe pasar, con más de 0 tests ejecutados.
 3. Pedir otra fecha u hora → 201 `REJECTED`: la mesa sigue tomada.
 4. Grupo de 20 → 201 `REJECTED`.
 5. Consultar cada código → mismo estado. Código inventado → 404.
-6. Datos inválidos y fecha pasada → error, sin fila nueva.
+6. Datos inválidos, fecha pasada y fecha a más de un año → error, sin fila nueva.
 7. Sin ninguna mesa definida → 201 `REJECTED`.
 8. Comensales 0, textos demasiado largos y fecha con zona → error, sin fila nueva.
 9. Si falla la decisión, queda una fila `PENDING` sin mesa.
+10. Dos solicitudes simultáneas por la única mesa → una `CONFIRMED` y una `REJECTED`.
 
 ## Prueba manual
-Levantar con `task run` (requiere [Task](https://taskfile.dev)) y enviar el ejemplo del [contrato](./contracts/reservations-api.md). Como todavía
-no hay mesas, la respuesta esperada es `REJECTED`.
+Levantar con `task run` (requiere [Task](https://taskfile.dev)) y enviar el ejemplo del [contrato](./contracts/reservations-api.md). El perfil
+`local` carga mesas de ejemplo, así que la respuesta esperada es `CONFIRMED` hasta que se ocupen.
