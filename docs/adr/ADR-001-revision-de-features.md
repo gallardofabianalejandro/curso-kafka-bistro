@@ -25,3 +25,15 @@ preguntas juntas. La activación se indica en el `CLAUDE.md` del proyecto.
 - Una interacción más antes de cada spec, con definiciones más completas.
 - La activación es una instrucción que sigue el asistente, no una garantía técnica.
 - El usuario puede saltear la revisión pidiéndolo.
+
+## Ampliación (2027-01-01): documentación complementaria
+
+El mismo subagente es responsable de la documentación de diseño de cada feature: diagramas draw.io
+(vista general con íconos, hexagonal, secuencias, tablas y estados) generados después del plan, y
+de validar que el plan declare starters, piezas de unión y herramientas.
+
+- Deja de ser de solo lectura: suma `Write`, `Edit` y `Bash`. La restricción de escribir solo en
+  `specs/<feature>/diagrams/` es una instrucción, no un límite técnico.
+- Los diagramas se generan con `tools/diagrams/drawio_kit.py`, para que se vean igual y se puedan
+  regenerar. Exportar a PNG requiere draw.io Desktop.
+- Alternativa descartada: un segundo subagente solo para documentar.

@@ -101,6 +101,24 @@ tecnología que se usa al desplegar.
 - El `README.md` DEBE explicar cómo obtener los starters (token de GitHub Packages o
   instalación local de la suite).
 
+## Herramientas y piezas del archetype
+
+- Las versiones de Java, Maven y Task se instalan con `mise` desde `.mise.toml`.
+- Las tareas del proyecto se ejecutan con `task`; `task verify` es el control completo.
+- Módulos, agregados y casos de uso se crean con `task new_module`, `new_aggregate` y
+  `new_usecase`.
+- Se conservan y usan las piezas generadas: `.platform.json`, `compose.yml`, Testcontainers,
+  tests de arquitectura, Spotless, cobertura por capa, CI y archivos de despliegue.
+- Cada plan DEBE listar sus starters con las librerías que los acompañan, las piezas que los unen
+  y las herramientas y tareas que usa.
+
+## Documentación de diseño
+
+- Cada feature DEBE tener en `specs/<feature>/diagrams/` un `.drawio` y sus PNG con: vista
+  general con íconos, arquitectura hexagonal, secuencias, tablas y estados (si los hay).
+- Los diagramas se generan desde el plan con el subagente `spec-reviewer` y se actualizan cuando
+  cambia el diseño.
+
 ## Flujo de trabajo
 
 - Los commits usan el formato `clase-NN-slug`.
@@ -108,6 +126,8 @@ tecnología que se usa al desplegar.
   actualiza cuando eso cambia.
 
 ## Governance
+
+- **2.1.0**: se agregan las herramientas y piezas del archetype y la documentación de diseño.
 
 - **2.0.0**: se quita Kafka de la etapa inicial, para aprender primero a mano.
 
@@ -118,4 +138,4 @@ tecnología que se usa al desplegar.
 - Cada spec, plan y revisión DEBE verificar que cumple estos principios; cualquier
   excepción se justifica por escrito en el plan.
 
-**Version**: 2.0.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2027-01-01
+**Version**: 2.1.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2027-01-01
