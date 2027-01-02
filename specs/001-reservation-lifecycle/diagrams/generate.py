@@ -96,7 +96,8 @@ c.arrow(x["uc"], 760, x["api"], 760, "codigo y estado", True, "open")
 c.arrow(x["api"], 800, x["cli"], 800, "201 + Location", True, "open")
 c.guide("El tiempo corre hacia abajo. Linea llena: llamada. Punteada: respuesta.",
         "El bloqueo dura hasta el commit de la transaccion 2: otro pedido por la misma mesa espera.",
-        "Si la transaccion 2 falla, la reserva queda PENDING y no ocupa mesa.")
+        "La espera del bloqueo vence a los 5 segundos.",
+        "Si la transaccion 2 falla o vence la espera: 500, y la reserva queda PENDING sin ocupar mesa.")
 
 # 4. Secuencia: consultar
 d = Page("Secuencia consultar", "Consultar una reserva - GET /api/v1/reservations/{reservationCode}")
