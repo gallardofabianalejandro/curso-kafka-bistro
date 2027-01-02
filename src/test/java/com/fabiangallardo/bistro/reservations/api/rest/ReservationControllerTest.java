@@ -35,6 +35,9 @@ class ReservationControllerTest {
     private MockMvcTester mvc;
 
     @MockitoBean
+    private com.fabiangallardo.bistro.reservations.domain.port.in.GetReservationUseCase getReservation;
+
+    @MockitoBean
     private CreateReservationUseCase createReservation;
 
     private static String body(String name, String email, String time, String partySize) {

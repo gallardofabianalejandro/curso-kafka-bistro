@@ -59,10 +59,10 @@ Generar el esqueleto con la suite y dejarlo en la raíz del repo.
 
 **Prueba independiente**: con una reserva insertada, consultarla por código.
 
-- [ ] T027 [P] [US2] Test en rojo del caso de uso (existe, no existe, minúsculas) en `src/test/java/com/fabiangallardo/bistro/reservations/application/usecase/GetReservationTest.java`
-- [ ] T028 [P] [US2] Test en rojo de contrato e integración (200 solo con código y estado; 404 `RESERVATION_NOT_FOUND`) en `src/test/java/com/fabiangallardo/bistro/reservations/ReservationQueryIntegrationTest.java`
-- [ ] T029 [US2] Implementar `GetReservationUseCase` y la búsqueda por `Reservation.reservation_code` (data-model.md) en `src/main/java/com/fabiangallardo/bistro/reservations/`
-- [ ] T030 [US2] Agregar el GET a `src/main/java/com/fabiangallardo/bistro/reservations/api/rest/ReservationController.java` y el 404 a `ReservationExceptionHandler.java`
+- [X] T027 [P] [US2] Test en rojo del caso de uso (existe, no existe, minúsculas) en `src/test/java/com/fabiangallardo/bistro/reservations/application/usecase/GetReservationTest.java`
+- [X] T028 [P] [US2] Test en rojo de contrato e integración (200 solo con código y estado; 404 `RESERVATION_NOT_FOUND`) en `src/test/java/com/fabiangallardo/bistro/reservations/ReservationQueryIntegrationTest.java`
+- [X] T029 [US2] Implementar `GetReservationUseCase` y la búsqueda por `Reservation.reservation_code` (data-model.md) en `src/main/java/com/fabiangallardo/bistro/reservations/`
+- [X] T030 [US2] Agregar el GET a `src/main/java/com/fabiangallardo/bistro/reservations/api/rest/ReservationController.java` y el 404 a `ReservationExceptionHandler.java`
 
 ## Fase 5: Cierre
 

@@ -50,6 +50,11 @@ class CreateReservationTest {
         }
 
         @Override
+        public java.util.Optional<Reservation> findByCode(String reservationCode) {
+            return java.util.Optional.empty();
+        }
+
+        @Override
         public boolean existsByCode(String reservationCode) {
             return usedCodes.contains(reservationCode);
         }

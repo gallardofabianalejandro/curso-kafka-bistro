@@ -3,6 +3,7 @@ package com.fabiangallardo.bistro.reservations.infrastructure.persistence;
 import com.fabiangallardo.bistro.reservations.domain.model.Reservation;
 import com.fabiangallardo.bistro.reservations.domain.model.ReservationStatus;
 import com.fabiangallardo.bistro.reservations.domain.port.out.ReservationRepository;
+import java.util.Optional;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,6 +22,12 @@ class JpaReservationRepositoryAdapter implements ReservationRepository {
     @Transactional
     public void save(Reservation reservation) {
         repository.save(mapper.toEntity(reservation));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Optional<Reservation> findByCode(String reservationCode) {
+        return repository.findByReservationCode(reservationCode).map(mapper::toDomain);
     }
 
     @Override
