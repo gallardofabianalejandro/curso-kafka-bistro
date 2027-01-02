@@ -19,3 +19,9 @@ __pycache__/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Del archetype
+.env.properties
+.env.neon
+git.properties
+.flattened-pom.xml

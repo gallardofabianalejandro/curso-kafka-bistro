@@ -14,11 +14,11 @@
 
 Generar el esqueleto con la suite y dejarlo en la raíz del repo.
 
-- [ ] T001 Verificar requisitos (`mise install` de Java, Maven y Task; Docker en ejecución; release 2.29.0 en `~/.m2`) y dejar versiones en `.mise.toml`
-- [ ] T002 Generar el proyecto con el comando de `specs/001-reservation-lifecycle/plan.md` (sección Generación) en una carpeta temporal fuera del repo, y comprobar que `pom.xml` usa la suite 2.29.0
-- [ ] T003 Pasar lo generado a la raíz del repo combinando `CLAUDE.md`, `.gitignore`, `.gitattributes`, `.claude/`, `docs/` y `tools/` sin pisar lo existente; mantener los commits `clase-NN-slug` en `CLAUDE.md`
-- [ ] T004 Crear `.env.example` sin valores reales y verificar que `.env` está ignorado en `.gitignore`
-- [ ] T005 Documentar en `README.md` cómo obtener los starters, arrancar y correr los tests
+- [X] T001 Verificar requisitos (`mise install` de Java, Maven y Task; Docker en ejecución; release 2.29.0 en `~/.m2`) y dejar versiones en `.mise.toml`
+- [X] T002 Generar el proyecto con el comando de `specs/001-reservation-lifecycle/plan.md` (sección Generación) en una carpeta temporal fuera del repo, y comprobar que `pom.xml` usa la suite 2.29.0
+- [X] T003 Pasar lo generado a la raíz del repo combinando `CLAUDE.md`, `.gitignore`, `.gitattributes`, `.claude/`, `docs/` y `tools/` sin pisar lo existente; mantener los commits `clase-NN-slug` en `CLAUDE.md`
+- [X] T004 Crear `.env.example` sin valores reales y verificar que `.env` está ignorado en `.gitignore`
+- [X] T005 Documentar en `README.md` cómo obtener los starters, arrancar y correr los tests
 
 ## Fase 2: Base y módulo tables
 

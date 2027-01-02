@@ -1,0 +1,29 @@
+# Blueprint de Render para pruebas. Render inyecta PORT (application.yml ya lo toma).
+# La imagen se publica con `task push_image` (IMAGE_NAME configurable) y Render la descarga.
+services:
+  - type: web
+    name: bistro
+    runtime: image
+    plan: free
+    image:
+      url: docker.io/gallardofabian/bistro:latest
+    healthCheckPath: /actuator/health/readiness
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: production
+      # Plan free: 512 MB y 0,1 CPU. Serial GC y pocos hilos del compilador para que la JVM entre y arranque.
+      - key: JAVA_TOOL_OPTIONS
+        value: "-XX:MaxRAMPercentage=65 -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Xss512k"
+      # Base en Neon: `task neon_env` genera estos valores; se cargan en el panel de Render.
+      - key: DB_URL
+        sync: false
+      - key: DB_MIGRATION_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_POOL_SIZE
+        value: "5"
+      - key: DB_CONNECTION_TIMEOUT_MS
+        value: "10000"

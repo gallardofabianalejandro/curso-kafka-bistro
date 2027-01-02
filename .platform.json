@@ -1,0 +1,9 @@
+{
+  "artifactId": "bistro",
+  "groupId": "com.fabiangallardo",
+  "basePackage": "com.fabiangallardo.bistro",
+  "archetype": "com.nacionservicios.emv:microservice-hexagonal-archetype:2.29.0",
+  "bomVersion": "2.29.0",
+  "capabilities": "core,errors,observability,openapi,persistence,modules,module-schemas,db-neon",
+  "imageName": "gallardofabian/bistro"
+}
