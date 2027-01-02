@@ -1,0 +1,19 @@
+### Pedir una reserva (cambiar la fecha si ya pasó: debe ser futura y a no más de un año)
+# @name crear
+POST {{baseUrl}}/api/v1/reservations
+Content-Type: application/json
+
+{
+  "customerName": "Ana Pérez",
+  "customerEmail": "ana@example.com",
+  "reservationTime": "2027-03-10T21:00:00",
+  "partySize": 4
+}
+
+> {% client.global.set("reservationCode", response.body.reservationCode); %}
+
+### Consultar el estado
+GET {{baseUrl}}/api/v1/reservations/{{reservationCode}}
+
+### Código inexistente (404)
+GET {{baseUrl}}/api/v1/reservations/NOPE2222

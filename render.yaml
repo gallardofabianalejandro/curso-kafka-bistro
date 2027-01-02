@@ -1,12 +1,16 @@
 # Blueprint de Render para pruebas. Render inyecta PORT (application.yml ya lo toma).
-# La imagen se publica con `task push_image` (IMAGE_NAME configurable) y Render la descarga.
+# CI publica la imagen en ghcr.io al subir la rama `release`, y Render la descarga. El paquete tiene que ser
+# público (o cargar una credencial de registro en Render). Una imagen nueva no redespliega sola: usar
+# "Deploy latest reference" o el deploy hook.
 services:
   - type: web
     name: bistro
     runtime: image
     plan: free
+    # La misma región que el proyecto de Neon (aws-us-east-2).
+    region: ohio
     image:
-      url: docker.io/gallardofabian/bistro:latest
+      url: ghcr.io/gallardofabianalejandro/bistro:latest
     healthCheckPath: /actuator/health/readiness
     envVars:
       - key: SPRING_PROFILES_ACTIVE

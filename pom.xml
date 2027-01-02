@@ -346,6 +346,15 @@
       <plugin>
         <groupId>com.google.cloud.tools</groupId>
         <artifactId>jib-maven-plugin</artifactId>
+        <configuration>
+          <container>
+            <!-- platform-parent fija MaxRAMPercentage=75 en la línea de comando, que le gana a JAVA_TOOL_OPTIONS.
+                 Sin ese flag manda lo que define cada ambiente (render.yaml). -->
+            <jvmFlags combine.self="override">
+              <jvmFlag>-XX:+UseContainerSupport</jvmFlag>
+            </jvmFlags>
+          </container>
+        </configuration>
       </plugin>
     </plugins>
   </build>

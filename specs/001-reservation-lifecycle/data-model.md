@@ -26,6 +26,11 @@ entre schemas.
 
 En el dominio es `DiningTable`. La entidad JPA vive en `infrastructure.persistence`.
 
+## Tabla de la plataforma
+
+`public.event_publication` la crea el archetype para el registro de eventos de Spring Modulith
+(`V3__create_event_publication.sql`). Esta feature no publica eventos.
+
 ## Transiciones
 
 `PENDING → CONFIRMED` (requiere mesa) | `PENDING → REJECTED`. Los finales no cambian.

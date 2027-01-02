@@ -87,6 +87,13 @@ tecnología que se usa al desplegar.
 - **Local**: PostgreSQL en Docker.
 - **Deploy**: PostgreSQL en Neon, con SSL; conexión pooled para la aplicación y directa
   para las migraciones. Neon no se usa para desarrollar ni para probar.
+- **Deploy de la aplicación**: Render, como web service, a partir de la imagen que CI
+  construye y publica en GitHub Container Registry. Render NO compila el código: así el token
+  de los starters queda solo en CI.
+- **Región**: Render y Neon DEBEN estar en la misma región; hoy Ohio (`ohio` y
+  `aws-us-east-2`).
+- El plan gratuito de Render es solo para pruebas y demostración. Usarlo con clientes reales
+  exige pasar a un plan pago.
 
 ## Suite y starters
 
@@ -127,6 +134,9 @@ tecnología que se usa al desplegar.
 
 ## Governance
 
+- **2.2.0**: se define dónde se despliega la aplicación (Render con imagen construida en CI,
+  misma región que Neon), que hasta ahora no estaba escrito.
+
 - **2.1.0**: se agregan las herramientas y piezas del archetype y la documentación de diseño.
 
 - **2.0.0**: se quita Kafka de la etapa inicial, para aprender primero a mano.
@@ -138,4 +148,4 @@ tecnología que se usa al desplegar.
 - Cada spec, plan y revisión DEBE verificar que cumple estos principios; cualquier
   excepción se justifica por escrito en el plan.
 
-**Version**: 2.1.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2027-01-01
+**Version**: 2.2.0 | **Ratified**: 2026-12-31 | **Last Amended**: 2027-01-01

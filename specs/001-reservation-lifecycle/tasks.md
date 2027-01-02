@@ -68,10 +68,10 @@ Generar el esqueleto con la suite y dejarlo en la raíz del repo.
 
 Lo transversal, con las dos historias completas.
 
-- [ ] T031 Datos de ejemplo (dos mesas de 2, dos de 4 y una de 6) en `src/main/resources/db/seed/R__seed_dining_table.sql`, idempotente, con test que compruebe que solo carga con el perfil `local`
-- [ ] T032 Actualizar `README.md` con la prueba manual y `http/` con las dos operaciones
-- [ ] T033 Correr `specs/001-reservation-lifecycle/quickstart.md` completo y `task verify` en verde, con cobertura por capa
-- [ ] T034 Actualizar los diagramas en `specs/001-reservation-lifecycle/diagrams/` si el diseño cambió, y validar con `spec-reviewer`
+- [X] T031 Datos de ejemplo (dos mesas de 2, dos de 4 y una de 6) en `src/main/resources/db/seed/R__seed_dining_table.sql`, idempotente, con test que compruebe que solo carga con el perfil `local`
+- [X] T032 Actualizar `README.md` con la prueba manual y `http/` con las dos operaciones
+- [X] T033 Correr `specs/001-reservation-lifecycle/quickstart.md` completo y `task verify` en verde, con cobertura por capa
+- [X] T034 Actualizar los diagramas en `specs/001-reservation-lifecycle/diagrams/` si el diseño cambió, y validar con `spec-reviewer`
 
 ## Dependencias
 

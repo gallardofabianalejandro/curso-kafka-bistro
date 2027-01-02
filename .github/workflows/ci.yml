@@ -14,6 +14,9 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     env:
       # Lectura de platform-parent/starters desde GitHub Packages (.mvn/settings.xml). Crear el secreto PACKAGES_TOKEN.
       GH_PACKAGES_USER: ${{ github.actor }}
@@ -31,8 +34,13 @@ jobs:
       - name: Verify
         run: mvn -B -ntp verify
 
+      # Render descarga esta imagen (render.yaml). Usa el token propio del workflow, sin secretos extra.
       - name: Publish image (release branch)
         if: ${{ github.ref == 'refs/heads/release' }}
         env:
-          IMAGE_NAME: ${{ vars.IMAGE_NAME }}
-        run: mvn -B -DskipTests jib:build -Djib.to.image=${IMAGE_NAME}:${{ github.sha }}
+          IMAGE: ghcr.io/${{ github.repository_owner }}/bistro
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: >-
+          mvn -B -ntp -DskipTests package jib:build
+          -Djib.to.image="${IMAGE}:${GITHUB_SHA}" -Djib.to.tags=latest
+          -Djib.to.auth.username="${GITHUB_ACTOR}" -Djib.to.auth.password="${REGISTRY_TOKEN}"

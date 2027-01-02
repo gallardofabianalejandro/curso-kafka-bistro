@@ -153,6 +153,13 @@ mvn -B archetype:generate "-DarchetypeGroupId=com.nacionservicios.emv" `
 Cobertura mínima que exige el build: `domain` 90 %, `application` 80 %, `api` 70 %,
 `infrastructure` 60 %.
 
+## Despliegue
+
+- La aplicación va en Render (`ohio`) y la base en Neon (`aws-us-east-2`), en la misma región.
+- CI publica la imagen en `ghcr.io/gallardofabianalejandro/bistro` al subir la rama `release`; Render la
+  descarga y no compila. Pasos en el `README.md`.
+- `task push_image`, `skaffold.yaml` y `deployment/` vienen del archetype y no forman parte de este camino.
+
 ## Diagramas
 
 [reservas.drawio](./diagrams/reservas.drawio): vista general, hexagonal, secuencias, tablas y
