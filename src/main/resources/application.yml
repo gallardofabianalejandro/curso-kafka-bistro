@@ -19,6 +19,13 @@ spring:
       # Con Virtual Threads el pool es el límite real: max_instancias x pool < max_connections de Cloud SQL
       maximum-pool-size: ${DB_POOL_SIZE:10}
       connection-timeout: ${DB_CONNECTION_TIMEOUT_MS:5000}
+      data-source-properties:
+        # Los errores de PostgreSQL pueden citar la fila entera: así nombre y email no llegan a los logs.
+        logServerErrorDetail: false
+  jackson:
+    deserialization:
+      # Sin esto, "partySize": 4.5 se truncaría a 4.
+      accept-float-as-int: false
   jpa:
     open-in-view: false
     show-sql: false
