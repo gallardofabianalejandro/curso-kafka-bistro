@@ -22,7 +22,6 @@ class ArchitectureTest {
     @Test
     void taikai_whenCheckingConventions_thenAllPass() {
         // HttpSecurity.build() declara throws Exception: las configs de seguridad quedan fuera de la regla.
-        PlatformTaikai.check("com.fabiangallardo.bistro", ".+(Config|Guard)"
-        );
+        PlatformTaikai.check("com.fabiangallardo.bistro", ".+(Config|Guard)");
     }
 }

@@ -32,14 +32,16 @@ class ModuleTablesTest {
                 .forEach(m -> owners.put(m.group(1), file.getName(0).toString())));
 
         List<String> violations = new ArrayList<>();
-        sources.forEach((file, code) -> LITERAL.matcher(code).results().forEach(literal -> owners.forEach((table, owner) -> {
-            if (!file.getName(0).toString().equals(owner)
-                    && Pattern.compile("(?i)(from|join|into|update)\\s+" + Pattern.quote(table) + "\\b")
-                            .matcher(literal.group())
-                            .find()) {
-                violations.add(file + " usa la tabla '" + table + "' del modulo '" + owner + "'");
-            }
-        })));
+        sources.forEach((file, code) -> LITERAL.matcher(code)
+                .results()
+                .forEach(literal -> owners.forEach((table, owner) -> {
+                    if (!file.getName(0).toString().equals(owner)
+                            && Pattern.compile("(?i)(from|join|into|update)\\s+" + Pattern.quote(table) + "\\b")
+                                    .matcher(literal.group())
+                                    .find()) {
+                        violations.add(file + " usa la tabla '" + table + "' del modulo '" + owner + "'");
+                    }
+                })));
         assertThat(violations).isEmpty();
     }
 

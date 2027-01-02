@@ -24,14 +24,14 @@ Generar el esqueleto con la suite y dejarlo en la raíz del repo.
 
 **Bloquea las dos historias.** Termina con la base en verde y `tables` listo para consultar y bloquear.
 
-- [ ] T006 Ejecutar `task verify` con `ApplicationContextTest` (Testcontainers), `ArchitectureTest`, `ModularityTest` y `ModuleSchemasTest` en `src/test/java/com/fabiangallardo/bistro/`; dejarlos en verde antes de escribir funcionalidad. `ModuleBoundariesTest` exige un módulo con clases: queda en verde al cerrar la fase
-- [ ] T007 Crear los módulos con `task new_module -- tables` y `task new_module -- reservations` en `src/main/java/com/fabiangallardo/bistro/`
-- [ ] T008 [P] Test en rojo: consulta de candidatas (capacidad suficiente, orden por capacidad e id) en `src/test/java/com/fabiangallardo/bistro/tables/application/usecase/FindCandidateTablesTest.java`
-- [ ] T009 [P] Test de integración en rojo: restricciones, orden, `FOR UPDATE`, fallo del bloqueo sin transacción y vencimiento a los 5 s en `src/test/java/com/fabiangallardo/bistro/tables/infrastructure/persistence/DiningTableRepositoryIntegrationTest.java`
-- [ ] T010 Migración del schema `tables` en `src/main/resources/db/migration/tables/` (siguiente versión libre) con los campos de data-model.md: `DiningTable.id`, `DiningTable.table_number`, `DiningTable.capacity`
-- [ ] T011 Crear el record `DiningTable` en `src/main/java/com/fabiangallardo/bistro/tables/domain/model/` y los puertos `FindCandidateTablesUseCase`, `LockTableUseCase` (`domain/port/in`) y `DiningTableRepository` (`domain/port/out`), sin Spring ni JPA, exponiendo `domain.model` y `domain.port.in` como named interfaces
-- [ ] T012 Implementar los casos de uso en `src/main/java/com/fabiangallardo/bistro/tables/application/usecase/`; el bloqueo con `@Transactional(propagation = MANDATORY)`
-- [ ] T013 Entidad, repositorio con `@Lock(PESSIMISTIC_WRITE)`, mapper MapStruct y adaptador en `src/main/java/com/fabiangallardo/bistro/tables/infrastructure/persistence/` (`DiningTable.id`, `DiningTable.table_number`, `DiningTable.capacity` de data-model.md), con `lock_timeout` de 5 s en la transacción
+- [X] T006 Ejecutar `task verify` con `ApplicationContextTest` (Testcontainers), `ArchitectureTest`, `ModularityTest` y `ModuleSchemasTest` en `src/test/java/com/fabiangallardo/bistro/`; dejarlos en verde antes de escribir funcionalidad. `ModuleBoundariesTest` exige un módulo con clases: queda en verde al cerrar la fase
+- [X] T007 Crear los módulos con `task new_module -- tables` y `task new_module -- reservations` en `src/main/java/com/fabiangallardo/bistro/`
+- [X] T008 [P] Test en rojo: consulta de candidatas (capacidad suficiente, orden por capacidad e id) en `src/test/java/com/fabiangallardo/bistro/tables/application/usecase/FindCandidateTablesTest.java`
+- [X] T009 [P] Test de integración en rojo: restricciones, orden, `FOR UPDATE`, fallo del bloqueo sin transacción y vencimiento a los 5 s en `src/test/java/com/fabiangallardo/bistro/tables/infrastructure/persistence/DiningTableRepositoryIntegrationTest.java`
+- [X] T010 Migración del schema `tables` en `src/main/resources/db/migration/tables/` (siguiente versión libre) con los campos de data-model.md: `DiningTable.id`, `DiningTable.table_number`, `DiningTable.capacity`
+- [X] T011 Crear el record `DiningTable` en `src/main/java/com/fabiangallardo/bistro/tables/domain/model/` y los puertos `FindCandidateTablesUseCase`, `LockTableUseCase` (`domain/port/in`) y `DiningTableRepository` (`domain/port/out`), sin Spring ni JPA, exponiendo `domain.model` y `domain.port.in` como named interfaces
+- [X] T012 Implementar los casos de uso en `src/main/java/com/fabiangallardo/bistro/tables/application/usecase/`; el bloqueo con `@Transactional(propagation = MANDATORY)`
+- [X] T013 Entidad, repositorio con `@Lock(PESSIMISTIC_WRITE)`, mapper MapStruct y adaptador en `src/main/java/com/fabiangallardo/bistro/tables/infrastructure/persistence/` (`DiningTable.id`, `DiningTable.table_number`, `DiningTable.capacity` de data-model.md), con `lock_timeout` de 5 s en la transacción
 
 ## Fase 3: Historia 1 - Pedir una reserva (P1, MVP)
 

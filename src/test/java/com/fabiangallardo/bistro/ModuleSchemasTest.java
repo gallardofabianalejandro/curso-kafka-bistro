@@ -15,7 +15,8 @@ class ModuleSchemasTest {
     private static final Path ROOT = Path.of("src/main/java", "com.fabiangallardo.bistro".split("[.]"));
     private static final Path MIGRATIONS = Path.of("src/main/resources/db/migration");
     private static final Pattern TABLE = Pattern.compile("@Table[(]([^)]*)[)]");
-    private static final Pattern CREATE = Pattern.compile("(?i)create\\s+table\\s+(?:if\\s+not\\s+exists\\s+)?([a-z0-9_.]+)");
+    private static final Pattern CREATE =
+            Pattern.compile("(?i)create\\s+table\\s+(?:if\\s+not\\s+exists\\s+)?([a-z0-9_.]+)");
 
     @Test
     void entities_whenMapped_thenUseTheSchemaOfTheirModule() throws IOException {
@@ -24,7 +25,8 @@ class ModuleSchemasTest {
                     .flatMap(f -> TABLE.matcher(read(f))
                             .results()
                             .map(m -> m.group(1))
-                            .filter(args -> !args.contains("schema = \"" + ROOT.relativize(f).getName(0) + "\""))
+                            .filter(args -> !args.contains(
+                                    "schema = \"" + ROOT.relativize(f).getName(0) + "\""))
                             .map(args -> ROOT.relativize(f) + ": " + args))
                     .toList();
             assertThat(violations).isEmpty();
@@ -34,7 +36,8 @@ class ModuleSchemasTest {
     @Test
     void migrations_whenInsideAModuleFolder_thenCreateTablesInThatSchema() throws IOException {
         try (var files = Files.walk(MIGRATIONS)) {
-            var violations = files.filter(f -> f.toString().endsWith(".sql") && !f.getParent().equals(MIGRATIONS))
+            var violations = files.filter(
+                            f -> f.toString().endsWith(".sql") && !f.getParent().equals(MIGRATIONS))
                     .flatMap(f -> CREATE.matcher(read(f))
                             .results()
                             .map(m -> m.group(1))
