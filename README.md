@@ -78,6 +78,8 @@ Render y Neon van en la misma región (Ohio). Los pasos con valores secretos los
    `DB_MIGRATION_URL`, `DB_USERNAME` y `DB_PASSWORD`. Flyway crea las tablas al arrancar.
 5. **Mesas**: insertarlas en Neon (ver `db/seed/` como ejemplo); sin mesas todo sale `REJECTED`.
 
+6. **Comprobar**: `task smoke -- https://<servicio>.onrender.com`.
+
 Una imagen nueva no redespliega sola: usar "Deploy latest reference" o el deploy hook.
 
 En un ensayo local de la imagen, el arranque tardó unos 3,5 minutos con 0,1 CPU y 33 segundos con 0,5 CPU.
